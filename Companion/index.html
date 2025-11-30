@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Companion | Ajeenkya DY Patil</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        /* BACKGROUND & GRADIENT */
+        body {
+            background: #e8f7fd;
+            color: #1d1d1d;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Gradient Overlay from Navbar to Half Page */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            /* Increased to full height */
+            background: linear-gradient(to bottom, rgba(63, 139, 227, 0.15) 0%, rgba(74, 144, 226, 0.05) 60%, transparent 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ... (Animated Background Shapes remain same) ... */
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            /* margin-top: 60px; Removed to allow full height centering */
+            padding: 120px 20px 40px;
+            /* Added top padding for navbar space */
+            position: relative;
+            min-height: 100vh;
+            /* Full viewport height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Animated Background Shapes */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            filter: blur(50px);
+            opacity: 0.5;
+            animation: floatShape 20s infinite linear;
+        }
+
+        /* Circle */
+        .shape-1 {
+            top: -10%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 122, 47, 0.3);
+            border-radius: 50%;
+            animation-duration: 25s;
+        }
+
+        /* Square (rotated) */
+        .shape-2 {
+            top: 40%;
+            right: -5%;
+            width: 300px;
+            height: 300px;
+            background: rgba(23, 58, 77, 0.2);
+            border-radius: 40px;
+            /* Soft square */
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+
+        /* Circle */
+        .shape-3 {
+            bottom: -10%;
+            left: 20%;
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 122, 47, 0.2);
+            border-radius: 50%;
+            animation-duration: 22s;
+            animation-delay: -10s;
+        }
+
+        /* Square */
+        .shape-4 {
+            bottom: 20%;
+            right: 20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(23, 58, 77, 0.15);
+            border-radius: 30px;
+            animation-duration: 28s;
+            animation-delay: -15s;
+        }
+
+        @keyframes floatShape {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            33% {
+                transform: translate(50px, 50px) rotate(120deg);
+            }
+
+            66% {
+                transform: translate(-30px, 80px) rotate(240deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        :root {
+            --primary-orange: #FF8C42;
+            --secondary-red: #FF5722;
+            --primary-blue: #4A90E2;
+            --light-bg: #E0F2F7;
+            --card-bg: #FFFFFF;
+            --text-primary: #2C3E50;
+            --text-secondary: #6C757D;
+            --border-light: rgba(0, 0, 0, 0.08);
+            --shadow-soft: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 12px 40px rgba(255, 140, 66, 0.4);
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* NAVBAR (UPDATED) */
+        /* ---------------------------------------------------------------------- */
+        .navbar {
+            /* Positioning relative to the viewport (fixed) */
+            position: fixed;
+            top: 20px;
+            /* Offset from top */
+            left: 50%;
+            transform: translateX(-50%);
+            /* Center horizontally */
+
+            /* Sizing and Layout */
+            width: calc(100% - 40px);
+            /* Leave space on the sides */
+            max-width: 1160px;
+            /* Maximum width of the bar */
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+
+            /* Appearance - Glassmorphism */
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-light);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+            /* NEW: Border Radius */
+            border-radius: 35px;
+
+            z-index: 1000;
+        }
+
+        .navbar:hover {
+            box-shadow: 0 8px 30px rgba(74, 144, 226, 0.3);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, var(--primary-orange), var(--secondary-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 2;
+            cursor: pointer;
+            color: transparent;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            z-index: 2;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 5px;
+            position: relative;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+            background: rgba(255, 140, 66, 0.1);
+        }
+
+        .signup-btn {
+            background: linear-gradient(45deg, var(--primary-orange), var(--secondary-red));
+            color: var(--card-bg);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .signup-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(255, 87, 34, 0.6);
+        }
+
+        /* GENERAL CONTAINER STYLES */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* NAVBAR */
+        /* The old navbar styles are now replaced by the new ones above */
+        /*
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            background: rgba(255, 255, 255, 0.8);
+            margin: 0 20px;
+            width: auto;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+        }
+
+        .navbar:hover {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0px 15px 40px rgba(255, 122, 47, 0.15);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, var(--primary-orange), var(--secondary-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 2;
+            cursor: pointer;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1d1d1d;
+            font-size: 15px;
+            transition: .3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ff7a2f;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ff7a2f;
+        }
+
+        .login-btn {
+            background: #ff7a2f;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 122, 47, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 122, 47, 0.5);
+            background: #ff6b1a;
+        }
+        */
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 120px 20px 40px;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Hero Background Shapes Container */
+        .hero-bg-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            /* Keep shapes inside hero section */
+            pointer-events: none;
+        }
+
+        .hero-shape {
+            position: absolute;
+            opacity: 0.6;
+            animation: floatHeroShape 25s infinite linear;
+        }
+
+        @keyframes floatHeroShape {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+
+        .shape-square {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 122, 47, 0.15);
+            top: 10%;
+            left: 10%;
+            border-radius: 10px;
+            animation-duration: 30s;
+        }
+
+        .shape-circle {
+            width: 80px;
+            height: 80px;
+            background: rgba(23, 58, 77, 0.1);
+            top: 20%;
+            right: 15%;
+            border-radius: 50%;
+            animation-duration: 35s;
+            animation-delay: -5s;
+        }
+
+        .shape-triangle {
+            width: 0;
+            height: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 50px solid rgba(255, 122, 47, 0.15);
+            top: 60%;
+            left: 20%;
+            background: transparent;
+            /* Triangle uses borders */
+            animation-duration: 28s;
+            animation-delay: -10s;
+        }
+
+        .shape-cross {
+            width: 50px;
+            height: 50px;
+            background: transparent;
+            top: 50%;
+            right: 25%;
+            position: absolute;
+            animation-duration: 32s;
+            animation-delay: -2s;
+        }
+
+        .shape-cross::before,
+        .shape-cross::after {
+            content: '';
+            position: absolute;
+            background: rgba(23, 58, 77, 0.15);
+            border-radius: 5px;
+        }
+
+        .shape-cross::before {
+            width: 100%;
+            height: 10px;
+            top: 20px;
+            left: 0;
+        }
+
+        .shape-cross::after {
+            width: 10px;
+            height: 100%;
+            left: 20px;
+            top: 0;
+        }
+
+        .shape-square-2 {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 122, 47, 0.2);
+            top: 80%;
+            left: 50%;
+            border-radius: 8px;
+            animation-duration: 40s;
+            animation-delay: -15s;
+        }
+
+        /* New Shapes CSS */
+        .shape-circle-2 {
+            width: 20px;
+            height: 20px;
+            background: rgba(23, 58, 77, 0.2);
+            top: 15%;
+            left: 40%;
+            border-radius: 50%;
+            animation-duration: 18s;
+            animation-delay: -2s;
+        }
+
+        .shape-cross-2 {
+            width: 30px;
+            height: 30px;
+            background: transparent;
+            bottom: 20%;
+            left: 10%;
+            position: absolute;
+            animation-duration: 25s;
+            animation-delay: -8s;
+        }
+
+        .shape-cross-2::before,
+        .shape-cross-2::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 122, 47, 0.2);
+            border-radius: 3px;
+        }
+
+        .shape-cross-2::before {
+            width: 100%;
+            height: 6px;
+            top: 12px;
+            left: 0;
+        }
+
+        .shape-cross-2::after {
+            width: 6px;
+            height: 100%;
+            left: 12px;
+            top: 0;
+        }
+
+        .shape-triangle-2 {
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 25px solid rgba(23, 58, 77, 0.15);
+            top: 30%;
+            right: 30%;
+            animation-duration: 22s;
+            animation-delay: -12s;
+        }
+
+        .shape-square-3 {
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 122, 47, 0.3);
+            top: 60%;
+            right: 10%;
+            border-radius: 4px;
+            animation-duration: 15s;
+            animation-delay: -5s;
+        }
+
+        .shape-circle-3 {
+            width: 50px;
+            height: 50px;
+            border: 2px solid rgba(23, 58, 77, 0.1);
+            bottom: 10%;
+            right: 40%;
+            border-radius: 50%;
+            animation-duration: 35s;
+            animation-delay: -20s;
+        }
+
+        .shape-plus {
+            width: 40px;
+            height: 40px;
+            top: 10%;
+            right: 5%;
+            position: absolute;
+            animation-duration: 28s;
+        }
+
+        .shape-plus::before,
+        .shape-plus::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 122, 47, 0.15);
+            border-radius: 4px;
+        }
+
+        .shape-plus::before {
+            width: 100%;
+            height: 8px;
+            top: 16px;
+            left: 0;
+        }
+
+        .shape-plus::after {
+            width: 8px;
+            height: 100%;
+            left: 16px;
+            top: 0;
+        }
+
+        .shape-plus-2 {
+            width: 25px;
+            height: 25px;
+            bottom: 30%;
+            left: 5%;
+            position: absolute;
+            animation-duration: 20s;
+            animation-delay: -7s;
+        }
+
+        .shape-plus-2::before,
+        .shape-plus-2::after {
+            content: '';
+            position: absolute;
+            background: rgba(23, 58, 77, 0.15);
+            border-radius: 3px;
+        }
+
+        .shape-plus-2::before {
+            width: 100%;
+            height: 5px;
+            top: 10px;
+            left: 0;
+        }
+
+        .shape-plus-2::after {
+            width: 5px;
+            height: 100%;
+            left: 10px;
+            top: 0;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            font-weight: 800;
+            color: #173a4d;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            opacity: 0;
+            /* For animation */
+            animation: fadeUp 0.8s ease forwards;
+            position: relative;
+            /* Ensure text is above shapes */
+            z-index: 1;
+            display: inline-block;
+            /* Needed for relative positioning of arc */
+        }
+
+        /* Hero Text Arc */
+        .hero-text-arc {
+            position: absolute;
+            bottom: -60px;
+            /* Position below text */
+            top: auto;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            /* Full Viewport Width */
+            height: 100px;
+            z-index: -1;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 6px rgba(255, 122, 47, 0.3));
+            /* Add glow */
+        }
+
+        .hero-text-arc path {
+            fill: none;
+            stroke: #ff7a2f;
+            /* Button Color */
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 2000;
+            stroke-dashoffset: 2000;
+            animation: drawArc 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards 0.5s, floatCurve 6s ease-in-out infinite 3s;
+        }
+
+        @keyframes drawArc {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes floatCurve {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(5px);
+            }
+        }
+
+        .hero h3 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.2s;
+        }
+
+        .hero p {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #555;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.4s forwards;
+        }
+
+        .cta-buttons {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.6s forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .primary-cta {
+            background: #173a4d;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(23, 58, 77, 0.2);
+        }
+
+        .primary-cta:hover {
+            background: #ff7a2f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 122, 47, 0.4);
+        }
+
+        .secondary-cta {
+            background: transparent;
+            color: #173a4d;
+            border: 2px solid #173a4d;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .secondary-cta:hover {
+            background: #173a4d;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(23, 58, 77, 0.2);
+        }
+
+        /* SECTION CARDS - PRIMARY FEATURES */
+        /* Features Section Wrapper */
+        .features-wrapper {
+            background-color: #173a4d;
+            /* Dark Blue matching Get Started button */
+            width: 100%;
+            padding: 80px 0;
+            margin-top: 60px;
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            /* Removed margin-top as it's handled by wrapper padding */
+            padding-bottom: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            /* Slightly more opaque for contrast */
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            /* Prepare for border transition */
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 122, 47, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            /* Intensified Orange Hover Effect */
+            box-shadow: 0px 25px 60px rgba(255, 122, 47, 0.4);
+            /* Stronger orange shadow */
+            border-color: #ff7a2f;
+            /* Orange border */
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+            /* Show gradient background on hover */
+        }
+
+        .feature-card h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #173a4d;
+            transition: color 0.3s ease;
+        }
+
+        .feature-card:hover h2 {
+            color: #ff7a2f;
+            /* Orange text on hover */
+        }
+
+        .feature-card p {
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .icon {
+            width: 70px;
+            margin-bottom: 20px;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover .icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* RENT */
+        .rent-section {
+            background: linear-gradient(135deg, #ff8d3b, #ff7a2f);
+            color: #fff;
+        }
+
+        .rent-section:hover {
+            border-color: #fff;
+            background: linear-gradient(135deg, #ff7a2f, #ff6b1a);
+        }
+
+        .rent-section h2 {
+            color: #fff !important;
+        }
+
+        .rent-section p {
+            color: rgba(255, 255, 255, .95);
+        }
+
+        .rent-section .go-btn {
+            background: white;
+            color: #ff7a2f;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            margin-top: 10px;
+            transition: .3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .rent-section .go-btn:hover {
+            background: #173a4d;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* COMMUNITY */
+        .community-section {
+            background: #ffffff;
+            border: 2px solid #ff8d3b;
+        }
+
+        .community-section:hover {
+            background: #fff5f0;
+        }
+
+        .community-section h2 {
+            color: #ff7a2f;
+        }
+
+        .sub-features {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .sub-btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: #173a4d;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .3s;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .sub-btn:hover {
+            background: #ff7a2f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 122, 47, 0.3);
+        }
+
+        /* NEW: LOST & FOUND BANNER */
+        .lost-found-banner {
+            background: linear-gradient(135deg, #173a4d, #1f4d66);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lost-found-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+            animation: rotate 60s infinite linear;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .lost-found-banner .container {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lost-found-banner h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .lost-found-banner p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* NEW: EXPANDED SECTION (Events) */
+        .expanded-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .expanded-section h2 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #173a4d;
+            margin-bottom: 60px;
+        }
+
+        .content-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .content-card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            width: calc(50% - 15px);
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 20px 40px rgba(255, 122, 47, 0.3);
+            border-color: #ff7a2f;
+            background: #ff7a2f;
+            /* Orange background on hover */
+        }
+
+        .content-card h3 {
+            color: #ff7a2f;
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover h3 {
+            transform: translateX(10px);
+            color: white;
+            /* White text on hover */
+        }
+
+        .content-card h3 span {
+            margin-right: 15px;
+            font-size: 32px;
+            background: #fff0e6;
+            padding: 10px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover h3 span {
+            background: rgba(255, 255, 255, 0.2);
+            /* Semi-transparent white bg for icon */
+        }
+
+        .content-card p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.7;
+            transition: color 0.3s ease;
+        }
+
+        .content-card:hover p {
+            color: rgba(255, 255, 255, 0.95);
+            /* White text on hover */
+        }
+
+        /* Scroll Animation Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #173a4d;
+            margin-top: 100px;
+            padding: 60px 8%;
+            border-top: none;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+            justify-content: space-between;
+            padding-bottom: 40px;
+        }
+
+        .footer h3 {
+            font-size: 32px;
+            color: #ff7a2f;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .footer h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 40px;
+            height: 3px;
+            background: #ff7a2f;
+            border-radius: 2px;
+        }
+
+        .f-col a,
+        .f-col p {
+            display: block;
+            font-size: 15px;
+            color: #e0e0e0;
+            text-decoration: none;
+            margin: 10px 0;
+            transition: 0.3s;
+        }
+
+        .f-col a:hover {
+            color: #ff7a2f;
+            transform: translateX(5px);
+        }
+
+        /* Bottom Strip */
+        .footer-bottom {
+            text-align: center;
+            font-size: 15px;
+            color: #aaa;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom a {
+            color: #ff7a2f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .social-links {
+            margin-top: 25px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            transition: 0.3s ease;
+            text-decoration: none;
+        }
+
+        /* Hover glow */
+        .social-links a:hover {
+            background: #ff7a2f;
+            border-color: #ff7a2f;
+            transform: translateY(-5px);
+            box-shadow: 0px 5px 15px rgba(255, 122, 47, 0.4);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .content-card {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+                margin: 0;
+                width: 100%;
+                border-radius: 0 0 20px 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero h3 {
+                font-size: 18px;
+            }
+
+            .features-container {
+                gap: 20px;
+            }
+
+            .feature-card {
+                width: 90%;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .primary-cta,
+            .secondary-cta {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Background Shapes -->
+    <div class="animated-bg">
+        <div class="shape shape-1"></div> <!-- Circle -->
+        <div class="shape shape-2"></div> <!-- Square -->
+        <div class="shape shape-3"></div> <!-- Circle -->
+        <div class="shape shape-4"></div> <!-- Square -->
+    </div>
+
+    <header class="navbar">
+        <div class="logo">COMPANION</div>
+        <div class="nav-right">
+            <nav class="nav-links">
+                <a href="rentit.html">Rent It</a>
+                <a href="community.html">Community</a>
+                <a href="#events">Events & Clubs</a>
+            </nav>
+            <button class="signup-btn">
+                Login / Sign Up
+            </button>
+        </div>
+    </header>
+
+
+    <section class="hero container">
+        <!-- Hero Specific Background Shapes -->
+        <div class="hero-bg-shapes">
+            <div class="hero-shape shape-square"></div>
+            <div class="hero-shape shape-circle"></div>
+            <div class="hero-shape shape-triangle"></div>
+            <div class="hero-shape shape-cross"></div>
+            <div class="hero-shape shape-square-2"></div>
+            <!-- New Elements -->
+            <div class="hero-shape shape-circle-2"></div>
+            <div class="hero-shape shape-cross-2"></div>
+            <div class="hero-shape shape-triangle-2"></div>
+            <div class="hero-shape shape-square-3"></div>
+            <div class="hero-shape shape-circle-3"></div>
+            <div class="hero-shape shape-plus"></div>
+            <div class="hero-shape shape-plus-2"></div>
+        </div>
+
+        <h1>Welcome to the ADYPU's Companion Hub</h1>
+        <h3>Your all-in-one platform for student life at ADYPU.</h3>
+        <p>A dynamic space where you can buy, sell, connect, raise your voice, and stay informed about everything
+            happening on campus. Seamless student living starts here.</p>
+
+        <div style="position: relative; display: inline-block; margin-top: 40px;">
+            <div class="cta-buttons" style="margin-top: 0;">
+                <a href="#" class="primary-cta">Get Started</a>
+                <a href="login.html" class="secondary-cta">Login</a>
+            </div>
+            <svg class="hero-text-arc" viewBox="0 0 1440 100" preserveAspectRatio="none">
+                <path d="M0,20 Q720,100 1440,20" />
+            </svg>
+        </div>
+    </section>
+
+
+    <section class="features-wrapper reveal">
+        <div class="features-container container">
+
+            <div id="rent" class="feature-card rent-section reveal">
+                <img src="https://cdn-icons-png.flaticon.com/512/3500/3500833.png" class="icon" alt="Book Icon">
+                <h2>Rent It & Exchange</h2>
+                <p>**Campus Marketplace:** Securely buy, sell, or rent textbooks, project equipment, electronics, and
+                    hostel
+                    essentials directly from fellow students. Save money and reduce waste.</p>
+                <a href="rentit.html"><button class="go-btn">Start Exchanging</button></a>
+            </div>
+
+            <div id="community" class="feature-card community-section reveal">
+                <img src="https://cdn-icons-png.flaticon.com/512/9068/9068669.png" class="icon" alt="People Icon">
+                <h2>Community & Support</h2>
+                <p>The central hub for connection. Share campus news, seek study partners, and get help. Your voice
+                    matters,
+                    whether it's a concern or a suggestion.</p>
+
+                <div class="sub-features">
+                    <a href="lost_and_found.html"><button class="sub-btn">Lost & Found</button></a>
+                    <a href="complaint_box.html"><button class="sub-btn">Complaint Box</button></a>
+                </div>
+            </div>
+
+            <div id="events" class="feature-card reveal">
+                <img src="https://cdn-icons-png.flaticon.com/512/3067/3067822.png" class="icon" alt="Calendar Icon">
+                <h2>Events & Clubs</h2>
+                <p>Never miss out on campus life! See all upcoming workshops, club meetings, sports events, and cultural
+                    fests in one organized calendar.</p>
+                <a href="#"><button class="sub-btn">View Calendar</button></a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="lost-found" class="lost-found-banner reveal">
+        <div class="container">
+            <h2>Did You Lose Something? Or Find an Item?</h2>
+            <p>Our dedicated Lost & Found portal makes reuniting items with their owners easy. Check the feed or post
+                immediately to alert the community.</p>
+            <a href="lost_and_found.html" class="primary-cta" style="background: #ff7a2f;">Go to Lost & Found</a>
+        </div>
+    </section>
+
+
+    <section class="expanded-section">
+        <div class="container">
+            <h2 class="reveal">Why Companion is Essential for Your ADYPU Journey</h2>
+
+            <div class="content-grid">
+
+                <div class="content-card reveal">
+                    <h3><span>💬</span> Simplified Communication</h3>
+                    <p>Move past fragmented WhatsApp groups. Companion offers dedicated channels for hostels,
+                        departments, and specific interests, making information easy to find and share.</p>
+                </div>
+
+                <div class="content-card reveal">
+                    <h3><span>💰</span> Cost-Effective Student Life</h3>
+                    <p>The Rent It feature cuts down your expenditure on books and essentials. Trade your old items for
+                        cash and get great deals on items you need for the semester.</p>
+                </div>
+
+                <div class="content-card reveal">
+                    <h3><span>🗓️</span> Active Campus Engagement</h3>
+                    <p>From IEEE workshops to sports tryouts, our comprehensive events calendar ensures you are always
+                        in the loop. Join a club and enrich your university experience.</p>
+                </div>
+
+                <div class="content-card reveal">
+                    <h3><span>🛡️</span> Safe & Verified Exchanges</h3>
+                    <p>Transactions are strictly between verified ADYPU students, ensuring a trustworthy environment.
+                        Say goodbye to external market risks and connect securely.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer reveal">
+        <div class="footer-content">
+
+            <div class="f-col">
+                <h3>COMPANION</h3>
+                <p>A student-built platform for smart campus life.</p>
+            </div>
+
+            <div class="f-col">
+                <h4>Explore</h4>
+                <a href="#rent">Rent It</a>
+                <a href="#community">Community</a>
+                <a href="#">Lost & Found</a>
+                <a href="#">Complaint Box</a>
+            </div>
+
+            <div class="f-col">
+                <h4>University</h4>
+                <p>Ajeenkya DY Patil University</p>
+                <p>Pune, Maharashtra</p>
+            </div>
+
+            <div class="f-col">
+                <h4>Contact</h4>
+                <p>support@companion.in</p>
+                <p>+91 12345 67890</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            ©️ 2025 Companion • Built by Students, for Students
+            <span> | </span>
+            <a href="#">Privacy</a> • <a href="#">Terms</a>
+        </div>
+
+        <div class="social-links">
+            <a href="https://adypu.edu.in/" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://adypu.edu.in/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://adypu.edu.in/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://adypu.edu.in/" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        window.addEventListener('scroll', reveal);
+
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+
+            for (var i = 0; i < reveals.length; i++) {
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150;
+
+                if (revealtop < windowheight - revealpoint) {
+                    reveals[i].classList.add('active');
+                } else {
+                    reveals[i].classList.remove('active');
+                }
+            }
+        }
+
+        // Trigger once on load
+        reveal();
+    </script>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

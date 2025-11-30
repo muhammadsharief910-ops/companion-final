@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat | Rent It</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Color Theme Update (Light Orange & Blue) --- */
+        :root {
+            --primary-color: #FF8C00;
+            /* Darker Orange for contrast/accents */
+            --primary-light: #FFBB33;
+            /* Mid Orange for sent messages */
+            --secondary-color: #6495ED;
+            /* Blue for buttons/actions */
+            --secondary-light: #ADD8E6;
+            /* Light Blue */
+            --text-primary: #333;
+            --text-secondary: #555;
+            --background-color: #FFF3E0;
+            /* VERY Light Orange background */
+            --secondary-red: #FF4500;
+            --border-color: #FFD590;
+            /* Orange-tinted border */
+            --chat-bg: #FFFFFF;
+            /* Chat container remains white */
+            --message-received-bg: #FFECB3;
+            /* Lightest Orange for received messages */
+            /* Lightest Orange for received messages */
+
+            /* Added from rentit.html for Navbar */
+            --primary-orange: #FF8C42;
+            --secondary-red: #FF5722;
+            --border-light: rgba(0, 0, 0, 0.08);
+            --card-bg: #ffffff;
+            --font-heading: 'Montserrat', sans-serif;
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+            /* Prevent horizontal scroll from animations */
+            padding-top: 120px;
+            /* Added for fixed navbar */
+        }
+
+        /* Animated Background Styles */
+        .animated-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .animated-background div {
+            position: absolute;
+            background: rgba(255, 140, 0, 0.1);
+            /* Semi-transparent Orange */
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: move-shapes 20s infinite linear;
+        }
+
+        .animated-background div:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-duration: 25s;
+        }
+
+        .animated-background div:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            right: 5%;
+            background: rgba(100, 149, 237, 0.1);
+            /* Semi-transparent Blue */
+            animation-duration: 30s;
+        }
+
+        .animated-background div:nth-child(3) {
+            width: 70px;
+            height: 70px;
+            bottom: 10%;
+            left: 30%;
+            animation-duration: 18s;
+            border-radius: 20%;
+            /* Square shape */
+            transform: rotate(45deg);
+        }
+
+        .animated-background div:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            top: 5%;
+            right: 25%;
+            animation-duration: 22s;
+        }
+
+        @keyframes move-shapes {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(100px, 50px) rotate(90deg);
+            }
+
+            50% {
+                transform: translate(0, 150px) rotate(180deg);
+            }
+
+            75% {
+                transform: translate(-50px, 100px) rotate(270deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        /* End Animated Background Styles */
+
+        /* Standardized Navbar */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 1160px;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-light);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            border-radius: 35px;
+            z-index: 100;
+        }
+
+        .navbar:hover {
+            box-shadow: 0 8px 30px rgba(74, 144, 226, 0.3);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, var(--primary-orange), var(--secondary-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 2;
+            cursor: pointer;
+            color: transparent;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            z-index: 2;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 5px;
+            position: relative;
+            margin-left: 0;
+            /* Reset margin from previous CSS */
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+            background: rgba(255, 140, 66, 0.1);
+            text-shadow: none;
+            /* Reset text-shadow */
+        }
+
+        .signup-btn {
+            background: linear-gradient(45deg, var(--primary-orange), var(--secondary-red));
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .signup-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(255, 87, 34, 0.6);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 15px 5%;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: auto;
+            background-color: var(--chat-bg);
+        }
+
+        /* --- Chat-Specific Styles --- */
+
+        .chat-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 30px auto;
+            background-color: var(--chat-bg);
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(255, 140, 0, 0.2);
+            overflow: hidden;
+            flex-grow: 1;
+            min-height: 70vh;
+            z-index: 1;
+            /* Ensure container is above animated background */
+        }
+
+        /* Sidebar */
+        .chat-sidebar {
+            width: 300px;
+            border-right: 1px solid var(--border-color);
+            background-color: #FFFCF7;
+            /* Very light cream/orange tone */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-sidebar-header {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .chat-sidebar-header h3 {
+            margin: 0;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .user-list {
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .user-item:hover {
+            background-color: #FFE0B2;
+            /* Enhanced hover effect */
+            transform: translateX(5px);
+            box-shadow: -5px 0 10px rgba(255, 140, 0, 0.1);
+        }
+
+        .user-item.active {
+            background-color: var(--message-received-bg);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            margin-left: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-info h4 {
+            margin: 0 0 2px 0;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .user-info p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Main Chat */
+        .chat-main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--chat-bg);
+        }
+
+        .chat-header-user {
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-header-user .user-avatar {
+            margin-right: 10px;
+            background: linear-gradient(135deg, var(--secondary-color), #20B2AA);
+            /* Specific avatar gradient for main chat */
+        }
+
+        .action-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .action-btn.secondary {
+            background-color: var(--secondary-light);
+            color: var(--secondary-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn.secondary:hover {
+            background-color: #B0E0E6;
+        }
+
+        /* Messages */
+        .chat-messages {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #FFF9F2;
+            /* Very light orange tint for message area */
+        }
+
+        .message {
+            max-width: 60%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            margin-bottom: 15px;
+            position: relative;
+            line-height: 1.4;
+            font-size: 14px;
+        }
+
+        .message-time {
+            display: block;
+            font-size: 10px;
+            color: rgba(0, 0, 0, 0.4);
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .sent {
+            background-color: var(--primary-light);
+            color: var(--text-primary);
+            margin-left: auto;
+            border-bottom-right-radius: 2px;
+        }
+
+        .received {
+            background-color: var(--message-received-bg);
+            color: var(--text-primary);
+            margin-right: auto;
+            border-bottom-left-radius: 2px;
+        }
+
+        /* Input Area */
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            background-color: var(--chat-bg);
+        }
+
+        .chat-input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(255, 140, 0, 0.3);
+        }
+
+        .send-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            background-color: var(--primary-light);
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(255, 140, 0, 0.4);
+        }
+
+        /* Lazy Load Effect */
+        .fade-in {
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+
+        .user-list .user-item {
+            opacity: 1 !important;
+            /* Override initial opacity after JS loads it */
+            transform: translateX(0) !important;
+        }
+
+
+        /* Media Query for responsiveness */
+        @media (max-width: 768px) {
+            .chat-container {
+                flex-direction: column;
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+                min-height: 90vh;
+            }
+
+            .chat-sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                height: 120px;
+                overflow-y: scroll;
+            }
+
+            .user-list {
+                display: flex;
+                padding: 5px 0;
+            }
+
+            .user-item {
+                border-bottom: none;
+                flex-direction: column;
+                text-align: center;
+                width: 100px;
+                flex-shrink: 0;
+            }
+
+            .user-info {
+                margin-left: 0;
+                margin-top: 5px;
+                max-width: 80px;
+            }
+
+            .user-info p {
+                display: none;
+            }
+
+            .chat-main {
+                flex-grow: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="animated-background">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <header class="navbar">
+        <div class="logo" onclick="window.location.href='rentit.html'">RENT IT</div>
+        <div class="nav-right">
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+            </nav>
+            <button class="signup-btn" onclick="window.location.href='login.html'">
+                <i class="fas fa-user-plus"></i> Login
+            </button>
+        </div>
+    </header>
+
+    <div class="chat-container">
+        <div class="chat-sidebar">
+            <div class="chat-sidebar-header">
+                <h3>Messages</h3>
+            </div>
+            <div class="user-list" id="user-list">
+            </div>
+        </div>
+
+        <div class="chat-main">
+            <div class="chat-header">
+                <div class="chat-header-user">
+                    <div class="user-avatar" id="current-chat-avatar" style="background: #ccc;">?</div>
+                    <div>
+                        <h4 style="margin:0; font-size:16px;" id="current-chat-name">Select a chat</h4>
+                        <span style="font-size:12px; color:var(--text-secondary);"></span>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="action-btn secondary" style="padding: 5px 10px; font-size: 14px;">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages will be loaded here dynamically -->
+            </div>
+
+            <div class="chat-input-area">
+                <button class="action-btn secondary"
+                    style="background:none; color:var(--text-secondary); padding:0; box-shadow:none;">
+                    <i class="fas fa-paperclip" style="font-size: 20px;"></i>
+                </button>
+                <input type="text" class="chat-input" placeholder="Type a message..." id="message-input">
+                <button class="send-btn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-text">
+            &copy; 2025 Rent It. Made with <i class="fas fa-heart" style="color: var(--secondary-red);"></i> for
+            Students
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+    <script type="module">
+        import { auth, onAuthStateChanged, db, collection, addDoc, getDocs, query, where, orderBy, onSnapshot, serverTimestamp, doc, getDoc, setDoc, updateDoc } from './firebase-config.js';
+
+        let currentChatId = null;
+        let unsubscribeMessages = null;
+        let currentUser = null;
+
+        const messagesContainer = document.getElementById('chat-messages');
+        const userListContainer = document.getElementById('user-list');
+        const messageInput = document.getElementById('message-input');
+        const sendBtn = document.querySelector('.send-btn');
+        const currentChatName = document.getElementById('current-chat-name');
+        const currentChatAvatar = document.getElementById('current-chat-avatar');
+
+        // Check for 'uid' query parameter to start a new chat
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetUid = urlParams.get('uid');
+        const targetUserName = urlParams.get('user');
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                loadUserChats();
+
+                if (targetUid) {
+                    await initializeChatWithUser(targetUid);
+                }
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        async function loadUserChats() {
+            // Removed orderBy to avoid index requirement. We will sort client-side.
+            const q = query(collection(db, 'chats'), where('users', 'array-contains', currentUser.uid));
+
+            onSnapshot(q, (snapshot) => {
+                userListContainer.innerHTML = '';
+
+                const chats = [];
+                snapshot.forEach((doc) => {
+                    chats.push({ id: doc.id, ...doc.data() });
+                });
+
+                // Sort client-side by updatedAt desc
+                chats.sort((a, b) => {
+                    const timeA = a.updatedAt ? a.updatedAt.toMillis() : 0;
+                    const timeB = b.updatedAt ? b.updatedAt.toMillis() : 0;
+                    return timeB - timeA;
+                });
+
+                chats.forEach((chat) => {
+                    const otherUserId = chat.users.find(uid => uid !== currentUser.uid);
+                    const otherUserName = chat.userNames[otherUserId] || "Unknown User";
+
+                    const userItem = document.createElement('div');
+                    userItem.className = `user-item ${chat.id === currentChatId ? 'active' : ''}`;
+                    userItem.dataset.chatId = chat.id;
+                    userItem.onclick = () => switchChat(chat.id, otherUserId, otherUserName);
+
+                    // Generate avatar initials
+                    const initials = otherUserName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+
+                    // Generate a consistent color based on UID
+                    const color = stringToColor(otherUserId);
+
+                    userItem.innerHTML = `
+                        <div class="user-avatar" style="background: ${color};">${initials}</div>
+                        <div class="user-info">
+                            <h4>${otherUserName}</h4>
+                            <p>${chat.lastMessage || 'No messages yet'}</p>
+                        </div>
+                    `;
+                    userListContainer.appendChild(userItem);
+                });
+            });
+        }
+
+        async function initializeChatWithUser(targetUid) {
+            if (targetUid === currentUser.uid) return;
+
+            // Check if chat already exists
+            const chatId = [currentUser.uid, targetUid].sort().join('_');
+            const chatRef = doc(db, 'chats', chatId);
+            const chatSnap = await getDoc(chatRef);
+
+            if (!chatSnap.exists()) {
+                // Fetch target user's name (assuming we can get it from a 'users' collection or passed via query param)
+                // For now, we'll try to get it from the item listing or default to "User"
+                // Ideally, you should have a 'users' collection. 
+                // As a fallback, we'll create the chat and update the name later or use a placeholder.
+
+                // NOTE: In a real app, you'd fetch the user profile. 
+                // Here we'll use a placeholder if we don't have the name.
+                // If we came from an item, we might want to pass the name in the URL too.
+
+                // If we came from an item, we might want to pass the name in the URL too.
+
+                const targetName = targetUserName || "User"; // Use passed name or Placeholder
+
+                await setDoc(chatRef, {
+                    users: [currentUser.uid, targetUid],
+                    userNames: {
+                        [currentUser.uid]: currentUser.displayName || "Me",
+                        [targetUid]: targetName
+                    },
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp(),
+                    lastMessage: ''
+                });
+            }
+
+            // Switch to this chat
+            // We need the other user's name. If it was existing, we have it. If new, we used placeholder.
+            // Better approach: Pass name in URL or fetch from 'users' collection if exists.
+            // Let's try to get the name from the existing chat if possible.
+
+            let otherUserName = "User";
+            if (chatSnap.exists()) {
+                otherUserName = chatSnap.data().userNames[targetUid];
+            }
+
+            switchChat(chatId, targetUid, otherUserName);
+        }
+
+        function switchChat(chatId, otherUserId, otherUserName) {
+            if (currentChatId === chatId) return;
+            currentChatId = chatId;
+
+            // Update UI
+            document.querySelectorAll('.user-item').forEach(item => item.classList.remove('active'));
+            const activeItem = document.querySelector(`.user-item[data-chat-id="${chatId}"]`);
+            if (activeItem) activeItem.classList.add('active');
+
+            currentChatName.textContent = otherUserName;
+            const initials = otherUserName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            currentChatAvatar.textContent = initials;
+            currentChatAvatar.style.background = stringToColor(otherUserId);
+
+            // Listen for messages
+            if (unsubscribeMessages) unsubscribeMessages();
+
+            const q = query(collection(db, 'chats', chatId, 'messages'), orderBy('timestamp', 'asc'));
+            unsubscribeMessages = onSnapshot(q, (snapshot) => {
+                messagesContainer.innerHTML = '';
+                snapshot.forEach((doc) => {
+                    const msg = doc.data();
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = `message ${msg.senderId === currentUser.uid ? 'sent' : 'received'}`;
+
+                    const time = msg.timestamp ? msg.timestamp.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '...';
+
+                    messageDiv.innerHTML = `
+                        ${msg.text}
+                        <span class="message-time">${time}</span>
+                    `;
+                    messagesContainer.appendChild(messageDiv);
+                });
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            });
+        }
+
+        window.sendMessage = async function () {
+            const text = messageInput.value.trim();
+            if (!text || !currentChatId) return;
+
+            messageInput.value = '';
+
+            try {
+                await addDoc(collection(db, 'chats', currentChatId, 'messages'), {
+                    text: text,
+                    senderId: currentUser.uid,
+                    timestamp: serverTimestamp()
+                });
+
+                await updateDoc(doc(db, 'chats', currentChatId), {
+                    lastMessage: text,
+                    updatedAt: serverTimestamp()
+                });
+
+            } catch (error) {
+                console.error("Error sending message:", error);
+            }
+        }
+
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Helper to generate consistent colors
+        function stringToColor(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = str.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            const c = (hash & 0x00FFFFFF).toString(16).toUpperCase();
+            return '#' + '00000'.substring(0, 6 - c.length) + c;
+        }
+
+    </script>
+</body>
+
+</html>

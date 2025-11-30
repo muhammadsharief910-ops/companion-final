@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent It | User Profile (Enhanced UI)</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ---------------------------------------------------------------------- */
+        /* 1. THEME VARIABLES (Inherited) */
+        /* ---------------------------------------------------------------------- */
+        :root {
+            --primary-orange: #FF8C42;
+            /* Deep Orange */
+            --secondary-red: #FF5722;
+            /* Red-Orange (Secondary action) */
+            --primary-blue: #4A90E2;
+            /* Main Blue Accent */
+
+            --light-bg: #E0F2F7;
+            /* Very Light Blue Background */
+            --card-bg: #FFFFFF;
+            --text-primary: #2C3E50;
+            /* Dark Grey/Blue */
+            --text-secondary: #6C757D;
+            --border-light: rgba(0, 0, 0, 0.08);
+            --shadow-soft: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 12px 40px rgba(255, 140, 66, 0.4);
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --success-green: #2ecc71;
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* 2. BASE STYLES & LAYOUT (Inherited) */
+        /* ---------------------------------------------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-body);
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background: var(--light-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 120px;
+            /* Increased padding for fixed nav */
+            padding-bottom: 70px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1000px;
+            /* Adjusted for content width */
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+            text-align: center;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--primary-blue));
+            border-radius: 3px;
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* 3. BACKGROUND ANIMATION (Inherited) */
+        /* ---------------------------------------------------------------------- */
+        .background-anim {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .background-anim li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            bottom: -150px;
+            width: 80px;
+            height: 80px;
+            background: rgba(74, 144, 226, 0.2);
+            animation: animate-bg 30s linear infinite;
+            border-radius: 50%;
+            transition: none;
+        }
+
+        .background-anim li:nth-child(even) {
+            background: rgba(255, 140, 66, 0.2);
+            border-radius: 10%;
+        }
+
+        .background-anim li:nth-child(3n + 1) {
+            transform: rotate(45deg);
+            border-radius: 0;
+        }
+
+        @keyframes animate-bg {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 50%;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 20%;
+            }
+        }
+
+        .background-anim li:nth-child(1) {
+            left: 25%;
+            animation-duration: 25s;
+        }
+
+        .background-anim li:nth-child(2) {
+            left: 10%;
+            animation-delay: 2s;
+            animation-duration: 20s;
+            width: 30px;
+            height: 30px;
+        }
+
+        .background-anim li:nth-child(3) {
+            left: 70%;
+            animation-delay: 4s;
+            animation-duration: 30s;
+            width: 40px;
+            height: 40px;
+        }
+
+        .background-anim li:nth-child(4) {
+            left: 40%;
+            animation-delay: 0s;
+            animation-duration: 25s;
+            width: 70px;
+            height: 70px;
+        }
+
+        .background-anim li:nth-child(5) {
+            left: 65%;
+            animation-delay: 5s;
+            animation-duration: 10s;
+            width: 20px;
+            height: 20px;
+        }
+
+        .background-anim li:nth-child(6) {
+            left: 90%;
+            animation-delay: 3s;
+            animation-duration: 35s;
+            width: 100px;
+            height: 100px;
+        }
+
+        .background-anim li:nth-child(7) {
+            left: 30%;
+            animation-delay: 7s;
+            animation-duration: 18s;
+            width: 50px;
+            height: 50px;
+        }
+
+        .background-anim li:nth-child(8) {
+            left: 50%;
+            animation-delay: 1s;
+            animation-duration: 22s;
+            width: 90px;
+            height: 90px;
+        }
+
+        .background-anim li:nth-child(9) {
+            left: 15%;
+            animation-delay: 6s;
+            animation-duration: 28s;
+            width: 60px;
+            height: 60px;
+        }
+
+        .background-anim li:nth-child(10) {
+            left: 80%;
+            animation-delay: 8s;
+            animation-duration: 23s;
+            width: 45px;
+            height: 45px;
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* 4. NAVBAR (Inherited) */
+        /* ---------------------------------------------------------------------- */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 1160px;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-light);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            border-radius: 35px;
+            z-index: 100;
+        }
+
+        .navbar:hover {
+            box-shadow: 0 8px 30px rgba(74, 144, 226, 0.3);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, var(--primary-orange), var(--secondary-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 2;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            z-index: 2;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-orange);
+            background: rgba(255, 140, 66, 0.1);
+        }
+
+        .action-btn {
+            background: linear-gradient(45deg, var(--primary-orange), var(--secondary-red));
+            color: var(--card-bg);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(255, 87, 34, 0.6);
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* 5. PROFILE CARD SPECIFIC STYLES */
+        /* ---------------------------------------------------------------------- */
+        .profile-container {
+            display: flex;
+            gap: 30px;
+            padding-bottom: 50px;
+        }
+
+        .profile-sidebar {
+            width: 300px;
+            flex-shrink: 0;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-picture {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: var(--light-bg);
+            border: 4px solid var(--primary-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: var(--primary-orange);
+            overflow: hidden;
+            /* In case of actual image */
+            box-shadow: 0 0 0 8px rgba(255, 140, 66, 0.1);
+        }
+
+        .user-name {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .user-role {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .rating {
+            color: var(--primary-orange);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .info-list li {
+            padding: 10px 0;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+
+        .info-list li i {
+            color: var(--primary-blue);
+            width: 20px;
+            text-align: center;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--success-green);
+            color: var(--card-bg);
+            margin-top: 10px;
+        }
+
+        .status-badge i {
+            margin-right: 5px;
+        }
+
+        .edit-profile-btn {
+            background: var(--primary-blue);
+            color: var(--card-bg);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
+            margin-top: 20px;
+        }
+
+        .edit-profile-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+
+        /* ---------------------------------------------------------------------- */
+        /* 6. MAIN CONTENT - TABS */
+        /* ---------------------------------------------------------------------- */
+        .profile-content {
+            flex-grow: 1;
+        }
+
+        .tab-nav {
+            display: flex;
+            justify-content: flex-start;
+            border-bottom: 2px solid var(--border-light);
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 15px 30px;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-orange);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-orange);
+            transform: scaleX(1);
+            transition: transform 0.3s ease;
+        }
+
+        .tab-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            padding: 30px;
+            min-height: 400px;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* NEW ADD BUTTON STYLES */
+        .add-new-btn {
+            width: 100%;
+            display: block;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .add-new-btn i {
+            margin-right: 8px;
+        }
+
+        .add-new-btn.orange-variant {
+            background: linear-gradient(45deg, var(--primary-orange), var(--secondary-red));
+            color: var(--card-bg);
+        }
+
+        .add-new-btn.orange-variant:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 140, 66, 0.6);
+        }
+
+        .add-new-btn.blue-variant {
+            background: var(--primary-blue);
+            color: var(--card-bg);
+        }
+
+        .add-new-btn.blue-variant:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(74, 144, 226, 0.6);
+        }
+
+
+        /* Item List */
+        .item-list-wrapper {
+            margin-top: 15px;
+        }
+
+        .item-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .item-card {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 15px;
+            background: var(--light-bg);
+            gap: 20px;
+            transition: background 0.3s ease;
+            position: relative;
+        }
+
+        .item-card:hover {
+            background: rgba(74, 144, 226, 0.05);
+            border-color: rgba(74, 144, 226, 0.5);
+        }
+
+        .item-image {
+            width: 70px;
+            height: 70px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            color: var(--primary-blue);
+            flex-shrink: 0;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .item-details h4 {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--primary-orange);
+        }
+
+        .item-details p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* NEW ACTIONS CONTAINER */
+        .item-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        /* NEW EDIT BUTTON STYLES */
+        .edit-item-btn {
+            background: none;
+            border: 1px solid var(--primary-orange);
+            color: var(--primary-orange);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .edit-item-btn:hover {
+            background: var(--primary-orange);
+            color: var(--card-bg);
+            box-shadow: 0 2px 8px rgba(255, 140, 66, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .edit-item-btn i {
+            margin-right: 5px;
+        }
+
+        .item-status {
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            color: var(--card-bg);
+            align-self: center;
+        }
+
+        .status-available {
+            background: var(--success-green);
+        }
+
+        .status-rented {
+            background: var(--primary-orange);
+        }
+
+        .status-pending {
+            background: var(--primary-blue);
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* 7. FOOTER (Inherited) */
+        /* ---------------------------------------------------------------------- */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+        }
+
+        .footer-text a {
+            color: var(--primary-orange);
+            text-decoration: none;
+            margin-left: 5px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .footer-text a:hover {
+            color: var(--secondary-red);
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* 8. RESPONSIVE DESIGN */
+        /* ---------------------------------------------------------------------- */
+        @media (max-width: 900px) {
+            .profile-container {
+                flex-direction: column;
+            }
+
+            .profile-sidebar {
+                width: 100%;
+            }
+
+            .profile-card {
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .tab-nav {
+                justify-content: space-around;
+            }
+
+            .tab-btn {
+                padding: 15px 15px;
+                font-size: 15px;
+            }
+
+            .item-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px 15px;
+            }
+
+            .item-image {
+                margin-bottom: 5px;
+            }
+
+            .item-details {
+                margin-bottom: 5px;
+            }
+
+            .item-actions {
+                /* On small screens, stack actions or put them at the end */
+                margin-top: 10px;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .edit-item-btn {
+                padding: 8px 15px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <ul class="background-anim">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
+
+    <div class="container">
+        <header class="navbar">
+            <a href="rentit.html" class="logo">RENT IT</a>
+            <div class="nav-right">
+                <nav class="nav-links">
+                    <a href="index.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+                    <a href="profile.html" class="active"><i class="fas fa-user-circle"></i> Profile</a>
+                    <a href="chat.html"><i class="fas fa-comments"></i> Chat</a>
+
+                </nav>
+                <button class="action-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <h1>User Profile</h1>
+        <div class="profile-container">
+
+            <div class="profile-sidebar">
+                <div class="profile-card">
+                    <div class="profile-picture">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="user-role">Student Exchange Member</span>
+                    <h2 class="user-name" id="profile-name">Loading...</h2>
+
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        (4.5/5)
+                    </div>
+
+                    <span class="status-badge">
+                        <i class="fas fa-check-circle"></i> Verified
+                    </span>
+
+                    <ul class="info-list">
+                        <li id="profile-email">
+                            <i class="fas fa-envelope"></i> ...
+                        </li>
+                        <li>
+                            <i class="fas fa-school"></i> Computer Science, Year 3
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i> Dormitory B, Room 405
+                        </li>
+                        <li id="profile-joined">
+                            <i class="fas fa-calendar-alt"></i> Member Since: ...
+                        </li>
+                    </ul>
+
+                    <button class="edit-profile-btn">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="profile-content">
+                <div class="tab-nav">
+                    <button class="tab-btn active" data-tab="listings">
+                        <i class="fas fa-list-alt"></i> My Listings
+                    </button>
+
+                </div>
+
+                <div class="tab-content">
+                    <div id="listings" class="tab-pane active">
+                        <button class="add-new-btn orange-variant" onclick="openPage('sell.item.html')">
+                            <i class="fas fa-plus-circle"></i> Add New Listing (Sell/Lend)
+                        </button>
+
+                        <div class="item-list-wrapper">
+                            <div class="item-list">
+                                <!-- Dynamic Items will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-text">
+            &copy; 2025 Rent It. Made with <i class="fas fa-heart" style="color: #FF5722;"></i> for Students
+        </div>
+    </footer>
+
+    <script type="module">
+        import { auth, onAuthStateChanged, db, collection, query, where, getDocs, doc, deleteDoc, signOut } from './firebase-config.js';
+
+        // UI Elements
+        const userNameEl = document.getElementById('profile-name');
+        const userEmailEl = document.getElementById('profile-email');
+        const memberSinceEl = document.getElementById('profile-joined');
+        const listingsContainer = document.querySelector('#listings .item-list');
+        const logoutBtn = document.querySelector('.action-btn');
+
+        // Tab Switching Logic
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTab = btn.getAttribute('data-tab');
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabPanes.forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // Auth State Listener
+        console.log("Initializing Auth Listener...");
+        onAuthStateChanged(auth, async (user) => {
+            console.log("Auth State Changed:", user);
+            if (user) {
+                console.log("User is logged in:", user.uid);
+
+                // Update Profile Info
+                if (userNameEl) userNameEl.textContent = user.displayName || "User";
+                if (userEmailEl) userEmailEl.innerHTML = `<i class="fas fa-envelope"></i> ${user.email}`;
+
+                // Format Creation Time
+                if (user.metadata.creationTime) {
+                    const date = new Date(user.metadata.creationTime);
+                    const options = { year: 'numeric', month: 'short' };
+                    const formattedDate = date.toLocaleDateString('en-US', options);
+                    if (memberSinceEl) memberSinceEl.innerHTML = `<i class="fas fa-calendar-alt"></i> Member Since: ${formattedDate}`;
+                }
+
+                // Fetch User Listings
+                await fetchUserListings(user.uid);
+            } else {
+                console.log("User is not logged in. Redirecting...");
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Logout Functionality
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', () => {
+                signOut(auth).then(() => {
+                    window.location.href = 'login.html';
+                }).catch((error) => {
+                    console.error("Logout error:", error);
+                });
+            });
+        }
+
+        // Fetch Listings Function
+        async function fetchUserListings(userId) {
+            listingsContainer.innerHTML = '<p style="text-align:center; padding:20px;">Loading listings...</p>';
+
+            try {
+                const salesQuery = query(collection(db, 'items_for_sale'), where('userId', '==', userId));
+                const lendingQuery = query(collection(db, 'items_for_lending'), where('userId', '==', userId));
+
+                const [salesSnap, lendingSnap] = await Promise.all([getDocs(salesQuery), getDocs(lendingQuery)]);
+
+                listingsContainer.innerHTML = '';
+                let hasItems = false;
+
+                salesSnap.forEach(doc => {
+                    renderItem(doc, 'sale');
+                    hasItems = true;
+                });
+
+                lendingSnap.forEach(doc => {
+                    renderItem(doc, 'lend');
+                    hasItems = true;
+                });
+
+                if (!hasItems) {
+                    listingsContainer.innerHTML = '<p style="text-align:center; padding:20px;">No listings found.</p>';
+                }
+
+            } catch (error) {
+                console.error("Error fetching listings:", error);
+                listingsContainer.innerHTML = '<p style="text-align:center; color:red;">Error loading listings.</p>';
+            }
+        }
+
+        // Render Item Function
+        function renderItem(doc, type) {
+            const item = doc.data();
+            const itemCard = document.createElement('div');
+            itemCard.className = 'item-card';
+
+            const iconClass = type === 'sale' ? 'fa-tag' : 'fa-hand-holding-heart';
+            const statusClass = type === 'sale' ? 'status-available' : 'status-pending';
+            const statusText = type === 'sale' ? 'For Sale' : 'For Lending';
+
+            itemCard.innerHTML = `
+                <div class="item-image"><i class="fas ${iconClass}"></i></div>
+                <div class="item-details">
+                    <h4>${item.name}</h4>
+                    <p>${item.description ? item.description.substring(0, 50) + '...' : 'No description'}</p>
+                    <p><strong>$${item.price}</strong></p>
+                </div>
+                <div class="item-actions">
+                    <span class="item-status ${statusClass}">${statusText}</span>
+                    <button class="edit-item-btn" onclick="openPage('sell.item.html?mode=edit&id=${doc.id}&type=${type}')">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="edit-item-btn delete-btn" data-id="${doc.id}" data-collection="${type === 'sale' ? 'items_for_sale' : 'items_for_lending'}" style="border-color: var(--secondary-red); color: var(--secondary-red);">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            `;
+
+            listingsContainer.appendChild(itemCard);
+
+            // Attach Delete Event
+            const deleteBtn = itemCard.querySelector('.delete-btn');
+            deleteBtn.addEventListener('click', async () => {
+                if (confirm("Are you sure you want to delete this item?")) {
+                    await deleteItem(deleteBtn.dataset.id, deleteBtn.dataset.collection);
+                }
+            });
+        }
+
+        // Delete Item Function
+        async function deleteItem(docId, collectionName) {
+            try {
+                await deleteDoc(doc(db, collectionName, docId));
+                alert("Item deleted successfully.");
+                // Refresh listings
+                const user = auth.currentUser;
+                if (user) fetchUserListings(user.uid);
+            } catch (error) {
+                console.error("Error deleting item:", error);
+                alert("Failed to delete item.");
+            }
+        }
+
+        // Global openPage function
+        window.openPage = function (url) {
+            window.location.href = url;
+        }
+    </script>
+</body>
+
+</html>
