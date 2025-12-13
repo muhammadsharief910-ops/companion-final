@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complaint Box | Companion</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* ---------------------------------------------------------------------- */
+    /* 1. THEME VARIABLES (Orange/Blue Dominance - Consistent Theme) */
+    /* ---------------------------------------------------------------------- */
+    :root {
+      --primary-color: #ff8c42;
+      /* Deep Orange (Primary Action) */
+      --primary-dark: #ff5722;
+      /* Red-Orange (Hover/Gradient End) */
+      --secondary-color: #4a90e2;
+      /* Main Blue Accent */
+      --text-dark: #2c3e50;
+      /* Dark Grey/Blue */
+      --text-light: #6c757d;
+      /* Medium Grey */
+      --bg-light: #e0f2f7;
+      /* Very Light Blue Background */
+      --card-bg: #ffffff;
+      --white: #ffffff;
+      --border-light: rgba(0, 0, 0, 0.08);
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+      --shadow-xl: 0 15px 45px rgba(0, 0, 0, 0.2);
+      --font-heading: "Montserrat", sans-serif;
+      --font-body: "Poppins", sans-serif;
+
+      /* Added from rentit.html for Navbar */
+      --primary-orange: #FF8C42;
+      --secondary-red: #FF5722;
+    }
+
+    /* ---------------------------------------------------------------------- */
+    /* 2. BASE STYLES & LAYOUT */
+    /* ---------------------------------------------------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: var(--font-body);
+      transition: all 0.3s ease;
+    }
+
+    body {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 120px;
+      padding-bottom: 70px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1200px;
+      padding: 0 20px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-heading);
+      color: var(--text-dark);
+    }
+
+    /* ---------------------------------------------------------------------- */
+    /* 3. BACKGROUND ANIMATION (Moving Shapes) */
+    /* ---------------------------------------------------------------------- */
+    .animated-background-elements {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .animated-shape {
+      position: absolute;
+      display: block;
+      list-style: none;
+      animation: animate-bg 30s linear infinite;
+      opacity: 0.35;
+      transition: none;
+      bottom: -150px;
+    }
+
+    .animated-shape.orange {
+      background: var(--primary-color);
+      border-radius: 50%;
+    }
+
+    .animated-shape.blue {
+      background: var(--secondary-color);
+      border-radius: 10%;
+      transform: rotate(45deg);
+    }
+
+    @keyframes animate-bg {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.35;
+      }
+
+      50% {
+        opacity: 0.2;
+      }
+
+      100% {
+        transform: translateY(-1000px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .animated-shape:nth-child(1) {
+      left: 25%;
+      animation-duration: 25s;
+      width: 80px;
+      height: 80px;
+    }
+
+    .animated-shape:nth-child(2) {
+      left: 10%;
+      animation-delay: 2s;
+      animation-duration: 20s;
+      width: 30px;
+      height: 30px;
+    }
+
+    .animated-shape:nth-child(3) {
+      left: 70%;
+      animation-delay: 4s;
+      animation-duration: 30s;
+      width: 40px;
+      height: 40px;
+    }
+
+    .animated-shape:nth-child(4) {
+      left: 40%;
+      animation-delay: 0s;
+      animation-duration: 25s;
+      width: 70px;
+      height: 70px;
+    }
+
+    .animated-shape:nth-child(5) {
+      left: 90%;
+      animation-delay: 3s;
+      animation-duration: 35s;
+      width: 100px;
+      height: 100px;
+    }
+
+    .animated-shape:nth-child(6) {
+      left: 55%;
+      animation-delay: 1s;
+      animation-duration: 22s;
+      width: 55px;
+      height: 55px;
+    }
+
+    /* ---------------------------------------------------------------------- */
+    /* 4. NAVBAR (Consistent Glassmorphism) */
+    /* ---------------------------------------------------------------------- */
+    /* Standardized Navbar */
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      max-width: 1160px;
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+      border-radius: 35px;
+      z-index: 100;
+    }
+
+    .navbar {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar:hover {
+      box-shadow: 0 8px 30px rgba(74, 144, 226, 0.3);
+            transform: translateX(-50%) translateY(-2px);
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(to right, var(--primary-orange), var(--secondary-red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      z-index: 2;
+      cursor: pointer;
+      color: transparent;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      z-index: 2;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 5px;
+      position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+      margin-left: 0;
+    }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 140, 66, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .nav-links a:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .nav-links a:hover {
+      color: var(--primary-orange);
+      background: rgba(255, 140, 66, 0.1);
+            transform: translateY(-2px);
+    }
+
+    .signup-btn {
+      background: linear-gradient(45deg, var(--primary-orange), var(--secondary-red));
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+            position: relative;
+            overflow: hidden;
+      box-shadow: 0 4px 15px rgba(255, 140, 66, 0.4);
+      transition: all 0.3s ease;
+    }
+
+        .signup-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .signup-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .signup-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-3px) scale(1.05) scale(1.02);
+      box-shadow: 0 6px 20px rgba(255, 87, 34, 0.6);
+    }
+
+        .signup-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+    /* ---------------------------------------------------------------------- */
+    /* 5. COMPLAINT BOX HEADER */
+    /* ---------------------------------------------------------------------- */
+    .complaint-header {
+      text-align: center;
+      margin: 30px auto 50px;
+    }
+
+    .complaint-header h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+      background: linear-gradient(to right,
+          var(--primary-color),
+          var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .complaint-header p {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ---------------------------------------------------------------------- */
+    /* 6. MAIN CONTENT LAYOUT (Two Column) */
+    /* ---------------------------------------------------------------------- */
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    /* ---------------------------------------------------------------------- */
+    /* 7. COMPLAINT FORM SECTION */
+    /* ---------------------------------------------------------------------- */
+    .form-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      padding: 40px;
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+    }
+
+    .form-section h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 30px;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .form-section h2 i {
+      color: var(--primary-color);
+      font-size: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+      font-size: 15px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid var(--border-light);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: var(--font-body);
+      background: var(--bg-light);
+      color: var(--text-dark);
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(255, 140, 66, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: var(--primary-color);
+    }
+
+    .checkbox-group label {
+      margin: 0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg,
+          var(--primary-color),
+          var(--primary-dark));
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 140, 66, 0.6);
+    }
+
+    .submit-btn:active {
+      transform: translateY(-1px);
+    }
+
+    /* ---------------------------------------------------------------------- */
+    /* 8. COMPLAINTS LIST SECTION */
+    /* ---------------------------------------------------------------------- */
+    .complaints-section {
+      display: flex;
+      flex-direction: column;
+      gap: 100px;
+    }
+
+    .section-header {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      padding: 30px;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .section-header h2 i {
+      color: var(--secondary-color);
+      font-size: 32px;
+    }
+
+    .section-header p {
+      color: var(--text-light);
+      font-size: 15px;
+    }
+
+    #complaintsList {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .complaint-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      padding: 30px;
+      transition: all 0.3s ease;
+      border-left: 5px solid var(--primary-color);
+    }
+
+    .complaint-card:hover {
+      transform: translateX(5px);
+      box-shadow: var(--shadow-lg);
+      border-left-color: var(--secondary-color);
+    }
+
+    .complaint-card:hover .status-badge {
+      background: rgba(255, 140, 66, 0.25) !important;
+      color: var(--primary-color) !important;
+    }
+
+    .complaint-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .complaint-category {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .complaint-category.infrastructure {
+      background: rgba(74, 144, 226, 0.15);
+      color: var(--secondary-color);
+    }
+
+    .complaint-category.administrative {
+      background: rgba(255, 140, 66, 0.15);
+      color: var(--primary-color);
+    }
+
+    .complaint-category.academic {
+      background: rgba(255, 87, 34, 0.15);
+      color: var(--primary-dark);
+    }
+
+    .complaint-category.other {
+      background: rgba(108, 117, 125, 0.15);
+      color: var(--text-light);
+    }
+
+    .complaint-date {
+      color: var(--text-light);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .complaint-title {
+      font-size: 20px;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .complaint-description {
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+
+    .complaint-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid var(--border-light);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .complaint-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-pending {
+      background: rgba(255, 193, 7, 0.2);
+      color: #f57c00;
+    }
+
+    .status-in-progress {
+      background: rgba(74, 144, 226, 0.2);
+      color: var(--secondary-color);
+    }
+
+    .status-resolved {
+      background: rgba(76, 175, 80, 0.2);
+      color: #388e3c;
+    }
+
+    .anonymous-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-light);
+      font-size: 13px;
+    }
+
+    .empty-state {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      padding: 60px 30px;
+      text-align: center;
+    }
+
+    .empty-state i {
+      font-size: 64px;
+      color: var(--text-light);
+      opacity: 0.5;
+      margin-bottom: 20px;
+    }
+
+    .empty-state p {
+      color: var(--text-light);
+      font-size: 16px;
+    }
+
+    .required-asterisk {
+      color: var(--primary-color);
+    }
+
+    .complaint-location {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    /* ---------------------------------------------------------------------- */
+    /* 9. FOOTER */
+    /* ---------------------------------------------------------------------- */
+    .footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 14px;
+      color: var(--text-light);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+      z-index: 100;
+    }
+
+    /* ---------------------------------------------------------------------- */
+    /* 10. RESPONSIVE DESIGN */
+    /* ---------------------------------------------------------------------- */
+    @media (max-width: 968px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+
+      .form-section {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 100px;
+      }
+
+      .navbar {
+        padding: 0 20px;
+        top: 10px;
+        height: 60px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .signin-btn {
+        padding: 8px 15px;
+        font-size: 14px;
+      }
+
+      .form-section,
+      .complaint-card {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <ul class="animated-background-elements">
+    <li class="animated-shape orange"></li>
+    <li class="animated-shape blue"></li>
+    <li class="animated-shape orange"></li>
+    <li class="animated-shape blue"></li>
+    <li class="animated-shape orange"></li>
+    <li class="animated-shape blue"></li>
+  </ul>
+
+  <div class="container">
+    <header class="navbar">
+      <div class="logo" onclick="window.location.href='community.html'">COMMUNITY</div>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="index.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+          <a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+        </nav>
+        <button class="signup-btn" onclick="window.location.href='login.html'">
+          <i class="fas fa-user-plus"></i> Login
+        </button>
+      </div>
+    </header>
+
+    <div class="complaint-header">
+      <h1><i class="fas fa-exclamation-triangle"></i> Complaint Box</h1>
+      <p>
+        Your voice matters. Report campus issues, infrastructure problems, or
+        administrative concerns securely and anonymously.
+      </p>
+    </div>
+
+    <div class="main-content">
+      <!-- Complaint Form Section -->
+      <div class="form-section">
+        <h2><i class="fas fa-paper-plane"></i> Submit a Complaint</h2>
+        <form id="complaintForm">
+          <div class="form-group">
+            <label for="category">Category <span class="required-asterisk">*</span></label>
+            <select id="category" name="category" required>
+              <option value="">Select a category</option>
+              <option value="infrastructure">Infrastructure</option>
+              <option value="administrative">Administrative</option>
+              <option value="academic">Academic</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="title">Title <span class="required-asterisk">*</span></label>
+            <input type="text" id="title" name="title" placeholder="Brief description of your complaint" required />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description <span class="required-asterisk">*</span></label>
+            <textarea id="description" name="description"
+              placeholder="Provide detailed information about your complaint..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location (Optional)</label>
+            <input type="text" id="location" name="location" placeholder="e.g., Building A, Room 101" />
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="anonymous" name="anonymous" />
+            <label for="anonymous">Submit anonymously</label>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i> Submit Complaint
+          </button>
+        </form>
+      </div>
+
+      <!-- Complaints List Section -->
+      <div class="complaints-section">
+        <div class="section-header">
+          <h2><i class="fas fa-list-alt"></i> Recent Complaints</h2>
+          <p>View complaints submitted by the community</p>
+        </div>
+
+        <div id="complaintsList">
+          <!-- Complaints will be dynamically added here -->
+          <div class="complaint-card">
+            <div class="complaint-card-header">
+              <span class="complaint-category infrastructure">Infrastructure</span>
+              <span class="complaint-date">
+                <i class="far fa-calendar"></i> Jan 15, 2025
+              </span>
+            </div>
+            <h3 class="complaint-title">Broken Water Cooler in Library</h3>
+            <p class="complaint-description">
+              The water cooler on the second floor of the library has been
+              out of order for the past week. Students are unable to access
+              drinking water in that area.
+            </p>
+            <div class="complaint-footer">
+              <div class="complaint-status">
+                <i class="fas fa-clock"></i>
+                <span class="status-badge status-pending">Pending</span>
+              </div>
+              <span class="anonymous-badge">
+                <i class="fas fa-user-secret"></i> Anonymous
+              </span>
+            </div>
+          </div>
+
+          <div class="complaint-card">
+            <div class="complaint-card-header">
+              <span class="complaint-category administrative">Administrative</span>
+              <span class="complaint-date">
+                <i class="far fa-calendar"></i> Jan 12, 2025
+              </span>
+            </div>
+            <h3 class="complaint-title">Delayed Grade Submission</h3>
+            <p class="complaint-description">
+              Final grades for CS101 have not been uploaded yet, even though
+              the deadline has passed. This is affecting our course
+              registration for next semester.
+            </p>
+            <div class="complaint-footer">
+              <div class="complaint-status">
+                <i class="fas fa-spinner"></i>
+                <span class="status-badge status-in-progress">In Progress</span>
+              </div>
+              <span class="anonymous-badge">
+                <i class="fas fa-user"></i> Student ID: 2024CS001
+              </span>
+            </div>
+          </div>
+
+          <div class="complaint-card">
+            <div class="complaint-card-header">
+              <span class="complaint-category academic">Academic</span>
+              <span class="complaint-date">
+                <i class="far fa-calendar"></i> Jan 10, 2025
+              </span>
+            </div>
+            <h3 class="complaint-title">Insufficient Lab Equipment</h3>
+            <p class="complaint-description">
+              The chemistry lab lacks sufficient equipment for all students
+              during practical sessions. We often have to share equipment,
+              which delays our experiments.
+            </p>
+            <div class="complaint-footer">
+              <div class="complaint-status">
+                <i class="fas fa-check-circle"></i>
+                <span class="status-badge status-resolved">Resolved</span>
+              </div>
+              <span class="anonymous-badge">
+                <i class="fas fa-user-secret"></i> Anonymous
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-text">
+      &copy; 2025 Rent It. Made with <i class="fas fa-heart" style="color: #FF5722;"></i> for Students
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+  <script type="module" src="community.js"></script>
+</body>
+
+</html>
+```

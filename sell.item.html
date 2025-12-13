@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Item | Buy & Sell Marketplace (Orange Theme)</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;600;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* 1. Global Reset and Base Styling - Orange Theme */
+        :root {
+            --primary-accent: #FF8C42;
+            --secondary-accent: #FF5722;
+            --primary-blue: #4A90E2;
+            --light-bg: #F0F8FF;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --dark-text: #2C3E50;
+            --light-text: #6C757D;
+            --border-light: rgba(255, 255, 255, 0.3);
+            --shadow-soft: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            --shadow-hover: 0 12px 40px rgba(255, 140, 66, 0.3);
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --container-width: 1200px;
+            --primary-orange: #FF8C42;
+            --secondary-red: #FF5722;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-body);
+        }
+
+        /* Smooth transitions for specific properties only */
+        a,
+        button,
+        .item-card,
+        .nav-links a,
+        .signup-btn,
+        .post-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: var(--dark-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-top: 140px;
+            padding-bottom: 50px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 2. Dynamic Background Animation */
+        .background-anim {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .background-anim li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            bottom: -150px;
+            width: 70px;
+            height: 70px;
+            animation: animate-bg 30s linear infinite;
+            transition: none;
+            backdrop-filter: blur(2px);
+        }
+
+        .background-anim li:nth-child(3n+1) {
+            background: rgba(255, 140, 66, 0.15);
+            border-radius: 50%;
+        }
+
+        .background-anim li:nth-child(3n+2) {
+            background: rgba(74, 144, 226, 0.15);
+            border-radius: 15%;
+        }
+
+        .background-anim li:nth-child(3n) {
+            background: transparent;
+            width: 0;
+            height: 0;
+            border-left: 35px solid transparent;
+            border-right: 35px solid transparent;
+            border-bottom: 70px solid rgba(255, 87, 34, 0.15);
+        }
+
+        @keyframes animate-bg {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-1200px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .background-anim li:nth-child(1) {
+            left: 20%;
+            animation-duration: 25s;
+        }
+
+        .background-anim li:nth-child(2) {
+            left: 5%;
+            animation-delay: 5s;
+            animation-duration: 20s;
+            width: 40px;
+            height: 40px;
+        }
+
+        .background-anim li:nth-child(3) {
+            left: 75%;
+            animation-delay: 1s;
+            animation-duration: 35s;
+        }
+
+        .background-anim li:nth-child(4) {
+            left: 90%;
+            animation-delay: 6s;
+            animation-duration: 40s;
+            width: 90px;
+            height: 90px;
+        }
+
+        .background-anim li:nth-child(5) {
+            left: 50%;
+            animation-delay: 3s;
+            animation-duration: 15s;
+            width: 60px;
+            height: 60px;
+        }
+
+        .background-anim li:nth-child(6) {
+            left: 35%;
+            animation-delay: 8s;
+            animation-duration: 30s;
+            width: 80px;
+            height: 80px;
+        }
+
+        .background-anim li:nth-child(7) {
+            left: 60%;
+            animation-delay: 4s;
+            animation-duration: 22s;
+            width: 50px;
+            height: 50px;
+        }
+
+        /* 3. Navbar Styling (Enhanced with Glassmorphism) */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 1160px;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            border-radius: 35px;
+            z-index: 100;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar:hover {
+            box-shadow: 0 12px 40px rgba(74, 144, 226, 0.15);
+            transform: translateX(-50%) translateY(-2px);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, var(--primary-orange), var(--secondary-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 2;
+            cursor: pointer;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(255, 87, 34, 0.2);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            z-index: 2;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #2C3E50;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 12px;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            margin-left: 0;
+            border-bottom: none;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 140, 66, 0.15);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .nav-links a:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+            transform: translateY(-2px);
+        }
+
+        .signup-btn {
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-red));
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .signup-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .signup-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .signup-btn:hover {
+            opacity: 1;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 87, 34, 0.5);
+        }
+
+        .signup-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        /* 4. Sub-Navbar Styling (Toggle Bar) */
+        .sub-navbar {
+            position: fixed;
+            top: 90px;
+            /* Adjusted sticky position to fit below main nav */
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            z-index: 90;
+            display: flex;
+            justify-content: center;
+        }
+
+        .sub-navbar-content {
+            width: 100%;
+            max-width: var(--container-width);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .active-heading {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--secondary-accent);
+            /* Red-Orange for contrast */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .toggle-button {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .inactive-btn {
+            background-color: transparent;
+            color: var(--light-text);
+            border: 2px solid var(--light-text);
+            font-size: 14px;
+        }
+
+        .inactive-btn:hover {
+            border-color: var(--primary-accent);
+            color: var(--primary-accent);
+        }
+
+        /* 5. Main Content and Buttons */
+        .main-content {
+            padding: 20px 40px;
+            flex-grow: 1;
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 20px auto 0;
+            /* Creates gap below sub-navbar */
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-accent);
+            padding-bottom: 15px;
+        }
+
+        .list-header h2 {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            color: var(--dark-text);
+            font-weight: 700;
+        }
+
+        .post-btn {
+            background: linear-gradient(135deg, var(--secondary-accent), var(--primary-accent));
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .post-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .post-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .post-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 87, 34, 0.5);
+        }
+
+        .post-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .post-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .post-btn:hover i {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* 6. Item Card Styling (Hover Effect: Orange Background & Scale) */
+        .item-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            will-change: transform, box-shadow;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+            position: relative;
+        }
+
+        /* Staggered entrance animation for cards */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .item-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .item-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .item-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .item-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .item-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .item-card:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        .item-card:nth-child(7) {
+            animation-delay: 0.7s;
+        }
+
+        .item-card:nth-child(8) {
+            animation-delay: 0.8s;
+        }
+
+        .item-card:nth-child(9) {
+            animation-delay: 0.9s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            box-shadow: var(--shadow-hover);
+            border-color: transparent;
+        }
+
+        /* Text/Icon Color Change on Hover */
+        .item-card:hover h3,
+        .item-card:hover p,
+        .item-card:hover .item-price,
+        .item-card:hover .item-price span {
+            color: #ffffff !important;
+            transition: color 0.3s ease;
+        }
+
+        .item-card:hover .item-image-placeholder i {
+            color: white !important;
+            opacity: 0.9;
+            transform: scale(1.1) rotate(5deg);
+            transition: all 0.4s ease;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .item-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: var(--primary-accent);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.6s;
+        }
+
+        .item-card:hover .item-image-placeholder::before {
+            left: 100%;
+        }
+
+        .item-image-placeholder i {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Custom card colors retained for visual appeal */
+        .item-card:nth-child(1) .item-image-placeholder {
+            background-color: #fce4ec;
+            color: #ad1457;
+        }
+
+        .item-card:nth-child(2) .item-image-placeholder {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .item-card:nth-child(3) .item-image-placeholder {
+            background-color: #fffde7;
+            color: #f9a825;
+        }
+
+        .item-card:nth-child(4) .item-image-placeholder {
+            background-color: #e8f5e9;
+            color: #388e3c;
+        }
+
+
+        .item-details {
+            padding: 15px;
+        }
+
+        .item-details h3 {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .item-details p {
+            font-size: 14px;
+            color: var(--light-text);
+            margin-bottom: 10px;
+        }
+
+        .item-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--secondary-accent);
+        }
+
+        .item-price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--light-text);
+        }
+
+        /* 7. Form Styling (Modal-like) */
+        .sell-form-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sell-form-container.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .form-content {
+            width: 90%;
+            max-width: 500px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            padding: 30px;
+            position: relative;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .sell-form-container.active .form-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .form-content h1 {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--secondary-accent);
+        }
+
+        .form-content .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--light-text);
+            transition: color 0.2s;
+        }
+
+        .form-content .close-btn:hover {
+            color: var(--primary-accent);
+        }
+
+        /* Form specific styles */
+        .sell-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--dark-text);
+            font-size: 14px;
+        }
+
+        .sell-form input,
+        .sell-form textarea,
+        .sell-form button,
+        .sell-form select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #f9f9f9;
+        }
+
+        .sell-form input:focus,
+        .sell-form textarea:focus,
+        .sell-form select:focus {
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 4px rgba(255, 140, 66, 0.15);
+            outline: none;
+            transform: translateY(-2px);
+            background: white;
+        }
+
+        .sell-form input:hover,
+        .sell-form textarea:hover,
+        .sell-form select:hover {
+            border-color: #ddd;
+            background: white;
+        }
+
+        .sell-form button {
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            color: white;
+            padding: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(255, 140, 66, 0.3);
+            margin-top: 10px;
+            border: none;
+            font-size: 16px;
+        }
+
+        .sell-form button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .sell-form button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .sell-form button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(255, 87, 34, 0.5);
+        }
+
+        .sell-form button:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* 8. Footer Styling */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            color: var(--light-text);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
+            z-index: 95;
+        }
+
+        .footer-text a {
+            color: var(--primary-accent);
+            text-decoration: none;
+            margin-left: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-text a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-accent);
+            transition: width 0.3s ease;
+        }
+
+        .footer-text a:hover::after {
+            width: 100%;
+        }
+
+        .footer-text a:hover {
+            color: var(--secondary-accent);
+            transform: translateY(-1px);
+        }
+
+        .footer-text i {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            10%,
+            30% {
+                transform: scale(1.2);
+            }
+
+            20%,
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+
+            body {
+                padding-top: 80px;
+                /* Adjust padding for 70px nav height */
+            }
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .signup-btn {
+                padding: 8px 18px;
+                font-size: 14px;
+            }
+
+            .sub-navbar {
+                top: 70px;
+                /* Sticky below smaller nav */
+                padding: 0 15px;
+            }
+
+            .sub-navbar-content {
+                padding: 0 5px;
+            }
+
+            .marketplace-section {
+                padding: 0 15px;
+            }
+
+            .item-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .post-btn {
+                width: 100%;
+                margin-top: 10px;
+                order: 3;
+                /* Push button below appeal text on mobile */
+            }
+
+            .list-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .appeal-text {
+                margin-bottom: 10px;
+            }
+        }
+
+        /* Modal Styling (Enhanced) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 1000px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            transform: scale(0.9) translateY(30px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            background: white;
+            border: none;
+            color: var(--light-text);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .close-btn:hover {
+            color: var(--primary-accent);
+            background: white;
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .close-btn:active {
+            transform: rotate(90deg) scale(0.95);
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            height: 500px;
+        }
+
+        .modal-main-detail {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #eee;
+        }
+
+        .modal-image-placeholder {
+            width: 100%;
+            height: 250px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .modal-description h3 {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+
+        .modal-price-tag {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--secondary-accent);
+            margin-bottom: 15px;
+        }
+
+        .modal-price-tag span {
+            font-size: 14px;
+            color: var(--light-text);
+            font-weight: 400;
+        }
+
+        .modal-full-description {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--light-text);
+        }
+
+        .modal-side-info {
+            padding: 30px;
+            background-color: #fafafa;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-side-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .lender-profile {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .avatar-placeholder {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: white;
+            margin-right: 15px;
+        }
+
+        .lender-details p {
+            margin-bottom: 3px;
+            font-size: 14px;
+        }
+
+        .lender-name {
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+
+        .lender-location,
+        .lender-rating {
+            color: var(--light-text);
+            font-size: 13px;
+        }
+
+        .chat-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            transition: background-color 0.2s;
+        }
+
+        .chat-btn:hover {
+            background-color: #357abd;
+        }
+
+        .modal-extra-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .modal-extra-info li {
+            font-size: 14px;
+            color: var(--light-text);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .modal-extra-info li::before {
+            content: "•";
+            color: var(--primary-accent);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .modal-grid {
+                grid-template-columns: 1fr;
+                height: auto;
+                overflow-y: auto;
+                max-height: 80vh;
+            }
+
+            .modal-main-detail {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <ul class="background-anim">
+        <li style="left: 20%; animation-duration: 25s; border-radius: 50%;"></li>
+        <li
+            style="left: 5%; animation-delay: 5s; animation-duration: 20s; border-radius: 15%; width: 40px; height: 40px;">
+        </li>
+        <li
+            style="left: 75%; animation-delay: 1s; animation-duration: 35s; transform: rotate(45deg); border-radius: 0;">
+        </li>
+        <li
+            style="left: 90%; animation-delay: 6s; animation-duration: 40s; width: 90px; height: 90px; border-radius: 50%;">
+        </li>
+        <li
+            style="left: 50%; animation-delay: 3s; animation-duration: 15s; width: 60px; height: 60px; border-radius: 10%;">
+        </li>
+        <li
+            style="left: 35%; animation-delay: 8s; animation-duration: 30s; width: 80px; height: 80px; border-radius: 50%;">
+        </li>
+        <li
+            style="left: 60%; animation-delay: 4s; animation-duration: 22s; width: 50px; height: 50px; border-radius: 15%;">
+        </li>
+    </ul>
+
+    <header class="navbar">
+        <div class="logo" onclick="openPage('rentit.html')">RENT IT</div>
+        <div class="nav-right">
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="#"><i class="fas fa-user-circle"></i> Profile</a>
+
+            </nav>
+            <button class="signup-btn" onclick="openPage('signup.html')">
+                <i class="fas fa-user-plus"></i> Login
+            </button>
+        </div>
+    </header>
+
+
+
+    </div>
+
+    <div class="main-content">
+
+        <div class="list-header">
+            <h2>Marketplace Listings</h2>
+            <button class="post-btn" onclick="toggleFormSell(true)">
+                <i class="fas fa-tag"></i> POST ITEM FOR SALE
+            </button>
+        </div>
+
+        <div class="item-grid" id="sellingItemsGrid">
+            <!-- Items will be dynamically loaded here -->
+        </div>
+    </div>
+
+    </div>
+
+    <div class="modal-overlay" id="itemDetailModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModalBtn">&times;</button>
+            <div class="modal-grid">
+                <div class="modal-main-detail">
+                    <div class="modal-image-placeholder" id="modalImagePlaceholder">
+                        <i class="fas fa-image fa-5x"></i>
+                    </div>
+                    <div class="modal-description">
+                        <h3 id="modalItemName">Item Name Placeholder</h3>
+                        <p class="modal-price-tag" id="modalItemPrice">$5 <span>/ day</span></p>
+                        <p class="modal-full-description">
+                            This is a placeholder for the full, detailed description of the item. It would include
+                            specifics like model number, condition, ideal use case, and any terms of sale.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="modal-side-info">
+                    <h4>Seller Information</h4>
+                    <div class="lender-profile">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="lender-details">
+                            <p class="lender-name">Alex M.</p>
+                            <p class="lender-location"><i class="fas fa-map-marker-alt"></i> On Campus</p>
+                            <p class="lender-rating"><i class="fas fa-star"></i> 4.8 (12 sales)</p>
+                        </div>
+                    </div>
+                    <button class="chat-btn">
+                        <i class="fas fa-comment-dots"></i> Chat with Seller
+                    </button>
+
+                    <div class="modal-extra-info">
+                        <h4>Item Details</h4>
+                        <ul>
+                            <li>Condition: Good</li>
+                            <li>Posted: 2 days ago</li>
+                            <li>Location: Student Center</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sell-form-container" id="sellFormContainer">
+        <div class="form-content">
+            <span class="close-btn" onclick="toggleFormSell(false)"><i class="fas fa-times"></i></span>
+            <h1><i class="fas fa-tag"></i> List Your Item for Sale</h1>
+            <p>Fill out the details for the permanent item you want to sell.</p>
+
+            <form class="sell-form">
+                <label for="item-name">Item Name</label>
+                <input type="text" id="item-name" placeholder="e.g., Study Desk, Used Textbook" required>
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="furniture">Furniture</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="books">Textbooks / Books</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="price">Selling Price ($)</label>
+                <input type="number" id="price" placeholder="e.g., 50" required min="1">
+
+                <label for="condition">Condition</label>
+                <input type="text" id="condition" placeholder="e.g., Excellent, Fair, Needs Repair" required>
+
+                <label for="description">Item Description / Details</label>
+                <textarea id="description" rows="3"
+                    placeholder="Include details about model, age, and why you are selling..."></textarea>
+
+                <button type="submit">Submit Item Listing</button>
+            </form>
+        </div>
+    </div>
+
+
+    <footer class="footer">
+        <div class="footer-text">
+            &copy; 2025 Rent It. Made with <i class="fas fa-heart" style="color: #FF5722;"></i> for Students
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>>
+
+</body>
+
+</html>

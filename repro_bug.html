@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Reproduction</title>
+</head>
+
+<body>
+    <div id="container">
+        <button id="contactBtn">Contact</button>
+    </div>
+    <button id="triggerBtn">Trigger Modal Logic</button>
+
+    <script>
+        let contactBtn = document.getElementById('contactBtn');
+        const triggerBtn = document.getElementById('triggerBtn');
+
+        triggerBtn.addEventListener('click', () => {
+            console.log('Triggering modal logic...');
+            try {
+                if (contactBtn) {
+                    const newContactBtn = contactBtn.cloneNode(true);
+                    contactBtn.parentNode.replaceChild(newContactBtn, contactBtn);
+
+                    // Simulate the bug: we DON'T update contactBtn reference
+                    // contactBtn = newContactBtn; // This line is missing in the original code
+
+                    console.log('Successfully replaced button.');
+                }
+            } catch (error) {
+                console.error('Error caught:', error);
+                document.body.innerHTML += '<p style="color:red">Error: ' + error.message + '</p>';
+            }
+        });
+    </script>
+</body>
+
+</html>
